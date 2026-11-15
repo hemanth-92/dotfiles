@@ -1,4 +1,4 @@
-# Fedora - Niri (Noctalia)
+# Fedora - Niri (Noctalia) / Umbriel
 
 ## Install
 
@@ -16,7 +16,7 @@ sudo dnf copr enable yalter/niri
 ### 2. Install packages
 
 ```bash
-sudo dnf install niri noctalia noctalia-greeter ghostty neovim helium-bin prismlauncher firefox adw-gtk3 nwg-look nautilus btop eza zoxide discord foliate zed tealdeer fastfetch
+sudo dnf install niri noctalia noctalia-greeter ghostty neovim helium-bin prismlauncher firefox adw-gtk3 nwg-look nautilus btop eza zoxide discord foliate zed tealdeer fastfetch bat
 ```
 
 ### 3. Umbriel (Terra repo)
@@ -29,11 +29,65 @@ sudo dnf install umbriel-nightly
 
 ## Troubleshoot
 
-1. Wi-Fi not detected → Intel Wi-Fi hardware was detected but the required firmware was missing → Installed `iwlwifi-dvm-firmware` and `iwlwifi-mvm-firmware` with `sudo dnf install iwlwifi-dvm-firmware iwlwifi-mvm-firmware` → Wi-Fi started working.
+### 1. Wi-Fi not detected
 
-2. Audio not working → Intel 500 Series HD Audio was using the wrong DSP driver → Added `options snd-intel-dspcfg dsp_driver=1` to `/etc/modprobe.d/intel-audio.conf`, rebooted, and audio started working.
+**Problem:** Intel Wi-Fi hardware was detected but the required firmware was missing.
 
-3. Greeter not working → `greetd` and Noctalia Greeter were not correctly integrated into the graphical login flow → Checked `systemctl`, `journalctl`, `/etc/greetd/`, and the `graphical.target` dependency → fixed the greetd/Noctalia Greeter configuration.
+**Fix:**
+
+```bash
+sudo dnf install iwlwifi-dvm-firmware iwlwifi-mvm-firmware
+sudo reboot
+```
+
+### 2. Audio not working
+
+**Problem:** Intel 500 Series HD Audio was using the wrong DSP driver.
+
+**Fix:**
+
+```bash
+echo 'options snd-intel-dspcfg dsp_driver=3' | sudo tee /etc/modprobe.d/intel-audio.conf
+sudo reboot
+```
+
+### 3. Greeter not working
+
+**Problem:** `greetd` and Noctalia Greeter were not correctly integrated into the graphical login flow.
+
+**Fix:**
+
+```bash
+# point greetd at the Noctalia Greeter session
+sudo cp /etc/greetd/config.toml /etc/greetd/config.toml.bak
+sudo tee /etc/greetd/config.toml <<'CONF'
+[terminal]
+vt = 1
+
+[default_session]
+command = "/usr/bin/noctalia-greeter-session"
+user = "greetd"
+CONF
+
+# make greetd the display manager and boot into the graphical target
+sudo systemctl enable greetd --force
+sudo systemctl set-default graphical.target
+sudo reboot
+```
+
+Check: `systemctl status greetd` and `journalctl -b -u greetd`.
+
+### 4. Touchpad two-finger scroll not working (cursor still moves)
+
+**Problem:** The Synaptics I2C touchpad (`MSFT0004:00 06CB:CD98`) got stuck in legacy mouse fallback mode, so input arrived on its "Mouse" node as plain pointer motion instead of the multitouch "Touchpad" node. The kernel log showed `i2c_hid_get_input: incomplete report` errors.
+
+**Fix** (not persistent; re-run if it breaks again after a reboot):
+
+```bash
+sudo modprobe -r i2c_hid_acpi && sudo modprobe i2c_hid_acpi
+```
+
+Check: run `timeout -s INT 20 libinput debug-events | awk '{print $1, $2}' | sort | uniq -c` and scroll with two fingers; `POINTER_SCROLL_FINGER` should appear on the "Touchpad" node.
 
 ## Setups
 

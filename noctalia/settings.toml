@@ -1,4 +1,4 @@
-config_version = 16
+config_version = 20
 
 [audio]
 enable_overdrive = true
@@ -48,12 +48,6 @@ password_style = "random"
 polkit_agent = true
 screen_time_enabled = true
 
-    [shell.launcher]
-    app_grid = false
-
-    [shell.screenshot]
-    directory = "/home/dusk/Pictures/Screenshots"
-
 [theme]
 builtin = "Catppuccin"
 mode = "dark"
@@ -63,10 +57,10 @@ source = "builtin"
 enabled = true
 
 [wallpaper.default]
-path = "/home/dusk/Pictures/walls-catppuccin-mocha/swirls.jpg"
+path = "/home/dusk/Pictures/walls-catppuccin-mocha/snowflakes.jpg"
 
 [wallpaper.last]
-path = "/home/dusk/Pictures/walls-catppuccin-mocha/swirls.jpg"
+path = "/home/dusk/Pictures/walls-catppuccin-mocha/snowflakes.jpg"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/dusk/Pictures/walls-catppuccin-mocha/swirls.jpg"
+path = "/home/dusk/Pictures/walls-catppuccin-mocha/snowflakes.jpg"
