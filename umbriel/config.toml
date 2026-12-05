@@ -106,7 +106,6 @@ scroll_method = "two_finger"
 [input.mouse]
 accel_profile = "flat"
 sensitivity = 0.0
-scroll_wheel_step = 60
 
 [input.cursor]
 theme = "Bibata-Modern-Ice"
@@ -153,8 +152,8 @@ preserve_split = false # true keeps split directions fixed after creation
 
 # Applications
 "Alt+Return" = "spawn ghostty"
-"Mod+Return" = "spawn ghostty --class=com.dusk.floatterm" # floating terminal (see window rule)
-"Mod+E" = "spawn nautilus"
+#"Mod+Return" = "spawn ghostty --class=com.dusk.floatterm" # floating terminal (see window rule)
+"Mod+E" = "spawn luciole"
 "Mod+B" = "spawn helium"
 "Mod+D" = "spawn vesktop"
 

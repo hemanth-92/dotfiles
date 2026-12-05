@@ -15,6 +15,7 @@ resize-overlay = never
 copy-on-select = false
 confirm-close-surface = false
 mouse-hide-while-typing = true
+copy-on-select = clipboard
 
 window-theme = ghostty
 window-padding-x = 4

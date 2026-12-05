@@ -11,12 +11,14 @@ sudo dnf copr enable lionheartp/Hyprland
 sudo dnf copr enable peterwu/rendezvous
 sudo dnf copr enable scottames/ghostty
 sudo dnf copr enable yalter/niri
+sudo dnf copr enable lemmy/favorites
 ```
 
 ### 2. Install packages
 
 ```bash
-sudo dnf install niri noctalia noctalia-greeter ghostty neovim helium-bin prismlauncher firefox adw-gtk3 nwg-look nautilus btop eza zoxide discord foliate zed tealdeer fastfetch bat
+sudo dnf install niri noctalia noctalia-greeter ghostty neovim helium-bin prismlauncher firefox adw-gtk3 nwg-look nautilus btop eza zoxide discord foliate zed tealdeer fastfetch bat luciole-git
+
 ```
 
 ### 3. Umbriel (Terra repo)

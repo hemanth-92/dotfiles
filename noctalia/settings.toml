@@ -53,14 +53,17 @@ builtin = "Catppuccin"
 mode = "dark"
 source = "builtin"
 
+    [theme.templates]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "ghostty", "helix", "luciole", "qt", "umbriel" ]
+
 [wallpaper.automation]
 enabled = true
 
 [wallpaper.default]
-path = "/home/dusk/Pictures/walls-catppuccin-mocha/snowflakes.jpg"
+path = "/home/dusk/Pictures/walls-catppuccin-mocha/sunlit-ruins.png"
 
 [wallpaper.last]
-path = "/home/dusk/Pictures/walls-catppuccin-mocha/snowflakes.jpg"
+path = "/home/dusk/Pictures/walls-catppuccin-mocha/sunlit-ruins.png"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/dusk/Pictures/walls-catppuccin-mocha/snowflakes.jpg"
+path = "/home/dusk/Pictures/walls-catppuccin-mocha/sunlit-ruins.png"
