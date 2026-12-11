@@ -145,8 +145,8 @@ drop_zones = true
 preserve_split = false # true keeps split directions fixed after creation
 
 # ─────────────────────────────── Keybinds ───────────────────────────────────
-# Chords listed here replace the built-ins;
-# built-ins not mentioned stay active.
+# Defining this table replaces the whole built-in bind set:
+# only the chords listed here are active.
 
 [keybinds]
 
@@ -171,11 +171,16 @@ preserve_split = false # true keeps split directions fixed after creation
 "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true }
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
 
 # Window & session
 "Mod+Q" = "window-close"
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+Shift+E" = "session-quit"
+# Escape hatch when a VM/remote-desktop window grabs all keys
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
 # Focus windows / columns
 "Mod+H" = "window-focus-left"
@@ -236,24 +241,24 @@ preserve_split = false # true keeps split directions fixed after creation
 "Mod+Ctrl+Shift+WheelUp" = "column-move-left"
 
 # Numbered workspaces
-"Mod+1" = "workspace-switch 1"
-"Mod+2" = "workspace-switch 2"
-"Mod+3" = "workspace-switch 3"
-"Mod+4" = "workspace-switch 4"
-"Mod+5" = "workspace-switch 5"
-"Mod+6" = "workspace-switch 6"
-"Mod+7" = "workspace-switch 7"
-"Mod+8" = "workspace-switch 8"
-"Mod+9" = "workspace-switch 9"
-"Mod+Shift+1" = "column-move-to-workspace 1"
-"Mod+Shift+2" = "column-move-to-workspace 2"
-"Mod+Shift+3" = "column-move-to-workspace 3"
-"Mod+Shift+4" = "column-move-to-workspace 4"
-"Mod+Shift+5" = "column-move-to-workspace 5"
-"Mod+Shift+6" = "column-move-to-workspace 6"
-"Mod+Shift+7" = "column-move-to-workspace 7"
-"Mod+Shift+8" = "column-move-to-workspace 8"
-"Mod+Shift+9" = "column-move-to-workspace 9"
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "column-move-to-workspace --index 1"
+"Mod+Shift+2" = "column-move-to-workspace --index 2"
+"Mod+Shift+3" = "column-move-to-workspace --index 3"
+"Mod+Shift+4" = "column-move-to-workspace --index 4"
+"Mod+Shift+5" = "column-move-to-workspace --index 5"
+"Mod+Shift+6" = "column-move-to-workspace --index 6"
+"Mod+Shift+7" = "column-move-to-workspace --index 7"
+"Mod+Shift+8" = "column-move-to-workspace --index 8"
+"Mod+Shift+9" = "column-move-to-workspace --index 9"
 
 # Columns & stacking
 "Mod+Bracketleft" = "window-consume-or-expel-left"

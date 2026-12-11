@@ -60,10 +60,10 @@ source = "builtin"
 enabled = true
 
 [wallpaper.default]
-path = "/home/dusk/Pictures/walls-catppuccin-mocha/sunlit-ruins.png"
+path = "/home/dusk/Pictures/walls-catppuccin-mocha/temple.jpg"
 
 [wallpaper.last]
-path = "/home/dusk/Pictures/walls-catppuccin-mocha/sunlit-ruins.png"
+path = "/home/dusk/Pictures/walls-catppuccin-mocha/temple.jpg"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/dusk/Pictures/walls-catppuccin-mocha/sunlit-ruins.png"
+path = "/home/dusk/Pictures/walls-catppuccin-mocha/temple.jpg"
