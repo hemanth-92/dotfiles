@@ -1,8 +1,42 @@
-# Fedora - Niri (Noctalia) / Umbriel
+# Fedora setup - Umbriel / Niri + Noctalia
 
 ## Install
 
-### 1. Enable COPR repos
+### 1. Install Fedora
+
+In the Fedora Everything installer, choose **Fedora Custom Operating System** with these add-ons:
+
+- Common NetworkManager Submodules
+- Standard
+- Sound and Video
+
+After installing, log in to your user account.
+
+### 2. Update and install essentials
+
+```bash
+sudo dnf upgrade --refresh
+sudo dnf install pipewire wireplumber pipewire-pulseaudio xdg-desktop-portal polkit \
+  xorg-x11-server-Xwayland sound-theme-freedesktop google-noto-sans-fonts google-noto-emoji-fonts
+```
+
+### 3. Add repos
+
+Terra (Umbriel, Noctalia, Luciole):
+
+```bash
+sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release terra-gpg-keys
+```
+
+RPM Fusion, free and nonfree (codecs, drivers):
+
+```bash
+sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
+  https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+sudo dnf config-manager setopt fedora-cisco-openh264.enabled=1
+```
+
+COPR:
 
 ```bash
 sudo dnf copr enable g3tchoo/prismlauncher
@@ -14,53 +48,38 @@ sudo dnf copr enable yalter/niri
 sudo dnf copr enable lemmy/favorites
 ```
 
-### 2. Install packages
+### 4. Install packages
 
 ```bash
-sudo dnf install niri noctalia noctalia-greeter ghostty neovim helium-bin prismlauncher firefox adw-gtk3 nwg-look nautilus btop eza zoxide discord foliate zed tealdeer fastfetch bat luciole-git
-
+sudo dnf install umbriel niri noctalia noctalia-greeter greetd luciole ghostty neovim \
+  helium-bin prismlauncher firefox adw-gtk3 nwg-look nautilus btop eza zoxide discord foliate zed \
+  tealdeer fastfetch bat
 ```
 
-### 3. Umbriel (Terra repo)
+### 5. Configure Umbriel
 
 ```bash
-sudo dnf install dnf-plugins-core
-sudo dnf config-manager addrepo --from-repofile=https://terra.fyralabs.com/terra.repo
-sudo dnf install umbriel-nightly
+mkdir -p ~/.config/umbriel
+cp /usr/share/umbriel/config.toml ~/.config/umbriel/config.toml
+nano ~/.config/umbriel/config.toml
 ```
 
-## Troubleshoot
+Set the autostart line:
 
-### 1. Wi-Fi not detected
-
-**Problem:** Intel Wi-Fi hardware was detected but the required firmware was missing.
-
-**Fix:**
-
-```bash
-sudo dnf install iwlwifi-dvm-firmware iwlwifi-mvm-firmware
-sudo reboot
+```toml
+autostart = ["noctalia", "ghostty"]
 ```
 
-### 2. Audio not working
-
-**Problem:** Intel 500 Series HD Audio was using the wrong DSP driver.
-
-**Fix:**
+Check the config:
 
 ```bash
-echo 'options snd-intel-dspcfg dsp_driver=3' | sudo tee /etc/modprobe.d/intel-audio.conf
-sudo reboot
+umbriel config validate
 ```
 
-### 3. Greeter not working
-
-**Problem:** `greetd` and Noctalia Greeter were not correctly integrated into the graphical login flow.
-
-**Fix:**
+### 6. Login screen (greetd + Noctalia Greeter)
 
 ```bash
-# point greetd at the Noctalia Greeter session
+# point greetd at the Noctalia Greeter session (check the path with: command -v noctalia-greeter-session)
 sudo cp /etc/greetd/config.toml /etc/greetd/config.toml.bak
 sudo tee /etc/greetd/config.toml <<'CONF'
 [terminal]
@@ -74,12 +93,31 @@ CONF
 # make greetd the display manager and boot into the graphical target
 sudo systemctl enable greetd --force
 sudo systemctl set-default graphical.target
+```
+
+If the greeter doesn't start: `systemctl status greetd` and `journalctl -b -u greetd`.
+
+### 7. Wi-Fi (Intel)
+
+```bash
+sudo dnf install NetworkManager-wifi iwlwifi-dvm-firmware iwlwifi-mvm-firmware
 sudo reboot
 ```
 
-Check: `systemctl status greetd` and `journalctl -b -u greetd`.
+## Troubleshoot
 
-### 4. Touchpad two-finger scroll not working (cursor still moves)
+### 1. Audio not working
+
+**Problem:** Intel 500 Series HD Audio was using the wrong DSP driver.
+
+**Fix:**
+
+```bash
+echo 'options snd-intel-dspcfg dsp_driver=3' | sudo tee /etc/modprobe.d/intel-audio.conf
+sudo reboot
+```
+
+### 2. Touchpad two-finger scroll not working (cursor still moves)
 
 **Problem:** The Synaptics I2C touchpad (`MSFT0004:00 06CB:CD98`) got stuck in legacy mouse fallback mode, so input arrived on its "Mouse" node as plain pointer motion instead of the multitouch "Touchpad" node. The kernel log showed `i2c_hid_get_input: incomplete report` errors.
 
@@ -104,3 +142,9 @@ Check: run `timeout -s INT 20 libinput debug-events | awk '{print $1, $2}' | sor
    - Kanagawa - https://github.com/Gurjaka/Kanagawa-Wallpapers (archived; active on https://codeberg.org/juna-lab/Kanagawa-Wallpapers)
    - Nord - https://github.com/linuxdotexe/nordic-wallpapers
 8. Symlink - Niri,ghostty,helix
+
+## References
+
+- Noctalia docs (Umbriel, Noctalia, Greeter, Luciole): https://docs.noctalia.dev/
+- Terra: https://docs.terrapkg.com/usage/installing/
+- RPM Fusion: https://rpmfusion.org/Configuration/
